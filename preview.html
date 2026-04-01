@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhautik Suthar | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    color:#fff;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 40px;
+    background:#020617;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{font-size:40px;}
+.typing{color:#38bdf8;font-weight:bold;}
+
+/* SECTION */
+.section{
+    padding:40px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.section h2{
+    color:#38bdf8;
+    margin-bottom:20px;
+}
+
+/* CARDS */
+.card{
+    background:#1e293b;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* SKILLS */
+.bar{
+    background:#334155;
+    height:8px;
+    border-radius:5px;
+}
+
+.fill{
+    background:#38bdf8;
+    height:100%;
+}
+
+/* CONTACT */
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+}
+
+button{
+    padding:10px 15px;
+    background:#38bdf8;
+    border:none;
+    cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <h3>Bhautik</h3>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Bhautik Suthar</h1>
+    <p class="typing"></p>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+    <h2>About Me</h2>
+    <p>
+        IT Professional with 11+ years experience in AWS, networking,
+        cybersecurity, and enterprise infrastructure.
+    </p>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+    <h2>Skills</h2>
+
+    AWS
+    <div class="bar"><div class="fill" style="width:90%"></div></div>
+
+    Networking
+    <div class="bar"><div class="fill" style="width:95%"></div></div>
+
+    Cybersecurity
+    <div class="bar"><div class="fill" style="width:85%"></div></div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section">
+    <h2>Experience</h2>
+
+    <div class="card">
+        CTO / Founder - Kanha Codex (2026 - Present)
+    </div>
+
+    <div class="card">
+        IT Engineer - Konze India (2023 - 2025)
+    </div>
+
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+    <h2>Projects</h2>
+
+    <div class="card">AWS Infrastructure Setup</div>
+    <div class="card">Firewall Security System</div>
+    <div class="card">VoIP Deployment</div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+    <h2>Contact Me</h2>
+
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea placeholder="Message"></textarea>
+
+    <button>Send Message</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Bhautik Suthar | Portfolio Website
+</footer>
+
+<script>
+// Typing Animation
+const text = ["Cloud Engineer", "Network Expert", "Cybersecurity Specialist"];
+let i=0,j=0,current="",isDeleting=false;
+
+function type(){
+current=text[i];
+document.querySelector(".typing").textContent=current.substring(0,j);
+
+if(!isDeleting && j<current.length){j++;setTimeout(type,100);}
+else if(isDeleting && j>0){j--;setTimeout(type,50);}
+else{isDeleting=!isDeleting;if(!isDeleting)i=(i+1)%text.length;setTimeout(type,1000);}
+}
+type();
+</script>
+
+</body>
+</html>
